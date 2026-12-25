@@ -30,12 +30,10 @@ jobs:
           # folders (csv-cleaner/index.html): GitHub Pages serves them
           # at clean URLs with no trailing-slash redirect.
           PAGES_FLAT: '1'
+      # NOTE: GitHub Pages must be enabled once manually (repo Settings >
+      # Pages > Source: GitHub Actions). The default GITHUB_TOKEN cannot
+      # create a Pages site by design, so no `enablement` input can do it.
       - uses: actions/configure-pages@v5
-        with:
-          # Lets the workflow enable GitHub Pages itself if it is not
-          # enabled yet (repo Settings > Pages > Source = GitHub Actions
-          # does the same thing manually).
-          enablement-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
