@@ -1,5 +1,5 @@
 import type { AdPlacement } from '../../lib/adsense'
-import { isAdsenseConfigured, resolveAdSlotId } from '../../lib/adsense'
+import { adsServingEnabled, resolveAdSlotId } from '../../lib/adsense'
 import { AdUnit } from './AdUnit'
 import { AdvertisementPlaceholder } from './AdvertisementPlaceholder'
 
@@ -26,7 +26,7 @@ export function ResponsiveAd({
   slot,
   className,
 }: ResponsiveAdProps) {
-  if (!isAdsenseConfigured()) {
+  if (!adsServingEnabled()) {
     return <AdvertisementPlaceholder className={className} />
   }
 

@@ -42,7 +42,8 @@ built JavaScript. `.env.example` documents each variable.
 
 | Variable | When |
 |---|---|
-| `VITE_ADSENSE_CLIENT` | Your real `ca-pub-…` ID. Empty/invalid/placeholder = ads fully off. |
+| `VITE_ADSENSE_CLIENT` | Your real `ca-pub-…` ID. Empty/invalid/placeholder = script never loads. Set this for the verification/review phase. |
+| `VITE_ADSENSE_ENABLE_UNITS` | `true` only after the site is **Ready** + CMP configured. Until then no ad units render (script-only verification phase). |
 | `VITE_ADSENSE_SLOT_ARTICLE` | Optional manual slot for blog articles. |
 | `VITE_ADSENSE_SLOT_HOME` | Optional manual slot for homepage placements. |
 | `VITE_ADSENSE_SLOT_TOOL` | Optional manual slot for tool pages. |
@@ -67,14 +68,20 @@ with HTTP 200. Never invent a `pub-…` line.
 1. Apply at https://adsense.google.com/start/ with the site
    `https://datafix.kannada.life`.
 2. When prompted to connect/verify the site, add the site in the AdSense
-   dashboard. The head script this code injects
-   (`adsbygoogle.js?client=ca-pub-…`, once a real ID is configured)
-   satisfies the code-based verification; alternatively use the
-   `ads.txt` route after step 3. You may need to temporarily set
-   `VITE_ADSENSE_CLIENT` and redeploy for the verification crawl to see
-   the script, then keep it set only if Google approves serving.
+   dashboard. **Add the registrable domain** (`kannada.life`), not the
+   subdomain — AdSense only accepts top-level domains since 2023
+   (support.google.com/adsense/answer/12170421); once the top-level
+   domain is Ready, ads serve on its subdomains under the same approval.
+   Set repo Variable `VITE_ADSENSE_CLIENT` to your real ID and redeploy:
+   `Layout` mounts `AdSenseScript`, which loads `adsbygoogle.js` into
+   `<head>` for ownership verification. Leave
+   `VITE_ADSENSE_ENABLE_UNITS` unset in this phase — no ad units render
+   (no empty boxes) while the site is under review ("Requires review").
 3. Wait for Google's review decision. Approval is Google's alone —
-   nothing in this repo can guarantee it.
+   nothing in this repo can guarantee it. Note: `ads.txt` must live at
+   the **root domain** (`kannada.life/ads.txt`); the file in this repo
+   serves at `datafix.kannada.life/ads.txt`. If the apex is registrar
+   forwarding that 404s `/ads.txt`, see Section 4.3 step 5.
 
 ### 4.2 Consent (EEA / UK / Switzerland) — do this BEFORE enabling ads
 
@@ -98,10 +105,20 @@ requirements. Use Google's certified CMP:
 
 ### 4.3 Enable ads + ads.txt
 
-1. Set `VITE_ADSENSE_CLIENT=ca-pub-<your real id>` (Variables).
+1. Ensure `VITE_ADSENSE_CLIENT=ca-pub-<your real id>` is set (Variables,
+   from the verification phase), `VITE_GOOGLE_CMP_SCRIPT_URL` is set
+   (Section 4.2), the Sites page shows **Ready**, and only then set
+   `VITE_ADSENSE_ENABLE_UNITS=true` so ad units actually render.
 2. Optionally create manual ad units in AdSense → Ads → By ad unit and
    set the three `VITE_ADSENSE_SLOT_*` variables.
 3. Replace `public/ads.txt` with the exact dashboard record (Section 3).
+   If `https://kannada.life/ads.txt` still 404s because the apex is
+   registrar forwarding to the subdomain, fix root serving first —
+   e.g. add a path forward for `/ads.txt` at the registrar, serve the
+   apex from the same host as the subdomain (both custom domains on
+   one Pages project), or accept the dashboard "Not found" warning
+   (missing ads.txt does not by itself block serving). Confirm with:
+   `curl -sI https://kannada.life/ads.txt` must eventually be 200.
 4. Push to `main`; confirm the deploy is green.
 5. Verify in a private window: homepage/tool/blog ads render, are
    labelled "Advertisement", nothing overlaps upload/download controls,

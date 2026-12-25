@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
+import { AdSenseScript } from '../ads/AdSenseScript'
 import { Footer } from './Footer'
 import { Header } from './Header'
 
@@ -27,6 +28,9 @@ export function Layout() {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <ScrollManager />
+      {/* Loads adsbygoogle.js into <head> once a real publisher ID is
+          configured (site verification); renders no ad units by itself. */}
+      <AdSenseScript />
       <a
         href="#main-content"
         className="sr-only z-50 rounded-lg bg-blue-600 px-4 py-2 text-white focus:not-sr-only focus:fixed focus:left-4 focus:top-4"

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  adsServingEnabled,
   adsenseClientId,
   googleCmpScriptUrl,
   isValidAdsensePublisherId,
@@ -24,6 +25,27 @@ describe('AdSense configuration', () => {
     expect(
       adsenseClientId({ VITE_ADSENSE_CLIENT: 'ca-pub-1234567890123456' }),
     ).toBe('ca-pub-1234567890123456')
+  })
+
+  it('gates ad-unit rendering behind the phase-2 switch', () => {
+    const id = 'ca-pub-1234567890123456'
+    // Verification phase: client set, switch unset -> script only, no units
+    expect(adsServingEnabled({ VITE_ADSENSE_CLIENT: id })).toBe(false)
+    expect(
+      adsServingEnabled({
+        VITE_ADSENSE_CLIENT: id,
+        VITE_ADSENSE_ENABLE_UNITS: 'false',
+      }),
+    ).toBe(false)
+    // Serving phase: client set + switch on
+    expect(
+      adsServingEnabled({
+        VITE_ADSENSE_CLIENT: id,
+        VITE_ADSENSE_ENABLE_UNITS: 'true',
+      }),
+    ).toBe(true)
+    // Switch alone is not enough without a valid client
+    expect(adsServingEnabled({ VITE_ADSENSE_ENABLE_UNITS: 'true' })).toBe(false)
   })
 
   it('resolves placement slots with explicit-slot precedence', () => {

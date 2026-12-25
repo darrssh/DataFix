@@ -29,6 +29,24 @@ export function isAdsenseConfigured(env: EnvRecord = envVars()): boolean {
   return adsenseClientId(env) !== ''
 }
 
+/**
+ * Phase gate for *rendering ad units*.
+ *
+ * Phase 1 (verification/review): VITE_ADSENSE_CLIENT is set so the
+ * adsbygoogle.js script loads in <head> (ownership verification), but
+ * VITE_ADSENSE_ENABLE_UNITS is unset — ResponsiveAd renders nothing, so
+ * visitors/reviewers never see empty reserved ad boxes.
+ *
+ * Phase 2 (site Ready + CMP configured): set
+ * VITE_ADSENSE_ENABLE_UNITS=true and ad units render normally.
+ */
+export function adsServingEnabled(env: EnvRecord = envVars()): boolean {
+  return (
+    isAdsenseConfigured(env) &&
+    env.VITE_ADSENSE_ENABLE_UNITS?.trim() === 'true'
+  )
+}
+
 const SLOT_ENV_KEYS: Record<AdPlacement, string[]> = {
   home: ['VITE_ADSENSE_SLOT_HOME'],
   tool: ['VITE_ADSENSE_SLOT_TOOL'],
