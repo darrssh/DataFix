@@ -31,6 +31,11 @@ jobs:
           # at clean URLs with no trailing-slash redirect.
           PAGES_FLAT: '1'
       - uses: actions/configure-pages@v5
+        with:
+          # Lets the workflow enable GitHub Pages itself if it is not
+          # enabled yet (repo Settings > Pages > Source = GitHub Actions
+          # does the same thing manually).
+          enablement-token: ${{ secrets.GITHUB_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
