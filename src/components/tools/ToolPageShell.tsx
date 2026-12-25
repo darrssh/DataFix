@@ -5,6 +5,37 @@ import { Link } from 'react-router-dom'
 import type { ToolDefinition } from '../../data/tools'
 import { tools } from '../../data/tools'
 import { toolFaqs } from '../../data/toolFaqs'
+
+const TOOL_GUIDES: Record<string, { href: string; label: string }> = {
+  'csv-cleaner': {
+    href: '/blog/remove-duplicates-csv',
+    label: 'Guide: remove duplicate rows from CSV without losing data',
+  },
+  'excel-cleaner': {
+    href: '/blog/remove-duplicates-csv',
+    label: 'Guide: remove duplicate rows from CSV without losing data',
+  },
+  'excel-to-csv': {
+    href: '/blog/excel-to-csv-guide',
+    label: 'Guide: convert Excel to CSV without losing data',
+  },
+  'remove-duplicates': {
+    href: '/blog/remove-duplicates-csv',
+    label: 'Guide: remove duplicate rows without losing data',
+  },
+  'csv-validator': {
+    href: '/blog/validate-csv-before-shopify-import',
+    label: 'Guide: validate a CSV before importing into Shopify',
+  },
+  'compare-csv-files': {
+    href: '/blog/compare-csv-files',
+    label: 'Guide: comparing two CSV files, privacy-first',
+  },
+  'woocommerce-to-shopify': {
+    href: '/blog/woocommerce-shopify',
+    label: 'Guide: WooCommerce to Shopify product CSV migration',
+  },
+}
 import { trackEvent } from '../../lib/analytics'
 
 const TOOL_SAMPLES: Record<
@@ -64,6 +95,7 @@ export function ToolPageShell({ tool, children, aside }: ToolPageShellProps) {
   const relatedTools = related.length > 0 ? related : fallbackRelated
   const faqs = toolFaqs[tool.slug] ?? []
   const samples = TOOL_SAMPLES[tool.slug] ?? []
+  const guide = TOOL_GUIDES[tool.slug]
 
   useEffect(() => {
     trackEvent('tool_open', { tool: tool.slug })
@@ -107,10 +139,13 @@ export function ToolPageShell({ tool, children, aside }: ToolPageShellProps) {
                   </span>
                 </div>
                 <h1 className="mt-2 text-3xl font-bold tracking-[-0.035em] text-slate-950 sm:text-4xl">
-                  {tool.name}
+                  {tool.heading}
                 </h1>
                 <p className="mt-2 max-w-2xl text-[15px] leading-7 text-slate-600">
                   {tool.description}
+                </p>
+                <p className="mt-2 max-w-2xl text-[15px] leading-7 text-slate-600">
+                  {tool.intro}
                 </p>
               </div>
             </div>
@@ -212,6 +247,31 @@ export function ToolPageShell({ tool, children, aside }: ToolPageShellProps) {
                   </li>
                 ))}
               </ul>
+            </section>
+          ) : null}
+
+          {guide ? (
+            <section
+              aria-labelledby="tool-guide-heading"
+              className="rounded-2xl border border-slate-200 bg-white p-5"
+            >
+              <h2
+                id="tool-guide-heading"
+                className="text-base font-semibold text-slate-900"
+              >
+                Learn more
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                A step-by-step walkthrough with pitfalls to avoid:
+              </p>
+              <p className="mt-3">
+                <Link
+                  to={guide.href}
+                  className="text-sm font-medium text-blue-700 underline hover:text-blue-900"
+                >
+                  {guide.label}
+                </Link>
+              </p>
             </section>
           ) : null}
 

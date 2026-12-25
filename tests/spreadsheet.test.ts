@@ -3,12 +3,16 @@ import * as XLSX from 'xlsx'
 import {
   analyzeDuplicates,
   compareDatasets,
+  countBlankRows,
+  countUntrimmedCells,
   datasetToCsv,
   datasetToXlsx,
   decodeCsvBuffer,
   parseCsvText,
   parseXlsxBuffer,
+  removeBlankRows,
   removeDuplicateRows,
+  trimDatasetWhitespace,
   validateDataset,
 } from '../src/lib/spreadsheet'
 
@@ -287,5 +291,48 @@ describe('CSV comparison', () => {
     expect(result.onlyInSecond).toHaveLength(1)
     expect(result.onlyInSecond[0].values[0]).toBe('Linus')
     expect(result.sameColumns).toBe(true)
+  })
+})
+
+describe('quick clean actions', () => {
+  const messy = [
+    ' Name , Email ',
+    ' Ada Lovelace , ada@example.com ',
+    ' , ',
+    'Grace Hopper,grace@example.com',
+    '',
+  ].join('\n')
+
+  it('trims headers and string cells without touching other values', () => {
+    const dataset = parseCsvText(messy, 'messy.csv', messy.length)
+    expect(countUntrimmedCells(dataset)).toBeGreaterThan(0)
+
+    const trimmed = trimDatasetWhitespace(dataset)
+
+    expect(trimmed.columns.map((column) => column.label)).toEqual([
+      'Name',
+      'Email',
+    ])
+    expect(trimmed.rows[0].values).toEqual(['Ada Lovelace', 'ada@example.com'])
+    expect(trimmed.rows[1].values).toEqual(['', ''])
+    expect(countUntrimmedCells(trimmed)).toBe(0)
+    // original dataset untouched
+    expect(dataset.rows[0].values[0]).toBe(' Ada Lovelace ')
+  })
+
+  it('removes only fully blank rows and keeps the original intact', () => {
+    const dataset = parseCsvText(messy, 'messy.csv', messy.length)
+    const blanks = countBlankRows(dataset)
+    expect(blanks).toBeGreaterThan(0)
+
+    const cleaned = removeBlankRows(dataset)
+
+    expect(cleaned.rows).toHaveLength(dataset.rows.length - blanks)
+    expect(countBlankRows(cleaned)).toBe(0)
+    expect(cleaned.rows.map((row) => row.values)).toEqual([
+      [' Ada Lovelace ', ' ada@example.com '],
+      ['Grace Hopper', 'grace@example.com'],
+    ])
+    expect(dataset.rows.length).toBe(cleaned.rows.length + blanks)
   })
 })

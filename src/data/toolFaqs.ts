@@ -20,6 +20,11 @@ export const toolFaqs: Record<string, ToolFaq[]> = {
       answer:
         'Comma, semicolon and tab delimited files up to 25 MB and 250,000 rows, in UTF-8 or UTF-16 with a BOM. Exports are UTF-8 with a BOM so they open correctly in Excel.',
     },
+    {
+      question: 'Can I trim whitespace and remove blank rows?',
+      answer:
+        'Yes. After opening a file, use the Quick clean actions above the preview to trim leading and trailing whitespace from headers and cells, and to remove completely blank rows. Everything applies to a working copy, and the original stays recoverable.',
+    },
   ],
   'excel-cleaner': [
     {
@@ -36,6 +41,11 @@ export const toolFaqs: Record<string, ToolFaq[]> = {
       question: 'Can I export the cleaned sheet as CSV instead of XLSX?',
       answer:
         'Yes. After cleaning you can download the result as either an Excel (.xlsx) workbook or a CSV file.',
+    },
+    {
+      question: 'Can I trim whitespace and remove blank rows?',
+      answer:
+        'Yes. Use the Quick clean actions above the preview to trim whitespace from headers and cells and to remove completely blank rows. Changes apply to a working copy; the original worksheet data stays recoverable.',
     },
   ],
   'excel-to-csv': [

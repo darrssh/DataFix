@@ -441,6 +441,59 @@ export function removeDuplicateRows(
   }
 }
 
+export function isBlankRow(row: SpreadsheetRow): boolean {
+  return row.values.every(
+    (value) => value === null || String(value).trim() === '',
+  )
+}
+
+export function countBlankRows(dataset: SpreadsheetDataset): number {
+  return dataset.rows.filter(isBlankRow).length
+}
+
+export function removeBlankRows(
+  dataset: SpreadsheetDataset,
+): SpreadsheetDataset {
+  return {
+    ...dataset,
+    id: createId('sheet'),
+    rows: dataset.rows.filter((row) => !isBlankRow(row)),
+  }
+}
+
+export function countUntrimmedCells(dataset: SpreadsheetDataset): number {
+  let count = 0
+  for (const column of dataset.columns) {
+    if (column.label !== column.label.trim()) count += 1
+  }
+  for (const row of dataset.rows) {
+    for (const value of row.values) {
+      if (typeof value === 'string' && value !== value.trim()) count += 1
+    }
+  }
+  return count
+}
+
+export function trimDatasetWhitespace(
+  dataset: SpreadsheetDataset,
+): SpreadsheetDataset {
+  return {
+    ...dataset,
+    id: createId('sheet'),
+    columns: dataset.columns.map((column) => ({
+      ...column,
+      label: column.label.trim(),
+      sourceLabel: column.sourceLabel.trim(),
+    })),
+    rows: dataset.rows.map((row) => ({
+      ...row,
+      values: row.values.map((value) =>
+        typeof value === 'string' ? value.trim() : value,
+      ),
+    })),
+  }
+}
+
 export function datasetToCsv(dataset: SpreadsheetDataset): string {
   const fields = dataset.columns.map((column) => column.label)
   const data = dataset.rows.map((row) =>

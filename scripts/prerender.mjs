@@ -8,7 +8,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 const SITE = 'https://datafix.kannada.life'
-const LASTMOD = '2026-12-24'
+const LASTMOD = '2026-12-25'
 const DIST = 'dist'
 const EM = '\u2014'
 const middot = '\u00b7'
@@ -40,10 +40,21 @@ const HOW_IT_WORKS = [
   'Confirm changes, then download CSV or XLSX.',
 ]
 
+const TOOL_HEADINGS = {
+  '/csv-cleaner': 'CSV Cleaner Online',
+  '/excel-cleaner': 'Excel Cleaner Online',
+  '/excel-to-csv': 'Excel to CSV Converter Online',
+  '/remove-duplicates': 'Remove Duplicate Rows Online',
+  '/csv-validator': 'CSV Validator Online',
+  '/csv-to-excel': 'CSV to Excel Converter Online',
+  '/compare-csv-files': 'Compare CSV Files Online',
+  '/woocommerce-to-shopify': 'WooCommerce to Shopify Converter',
+}
+
 function toolRoute(path, name, title, description, lead, bullets, priority) {
   return {
     path, name, title, description, type: 'website', kind: 'tool',
-    h1: name, lead, bullets, priority: priority || '0.9', changefreq: 'weekly',
+    h1: TOOL_HEADINGS[path] || name, lead, bullets, priority: priority || '0.9', changefreq: 'weekly',
   }
 }
 
@@ -59,14 +70,14 @@ const ROUTES = [
   toolRoute('/csv-cleaner', 'CSV Cleaner',
     `CSV Cleaner Online ${EM} Remove Duplicates & Clean CSV Files Free ${middot} DataFix`,
     'Clean CSV files free in your browser: preview every row, find and remove duplicate records, then download a clean CSV or XLSX. No upload, no account needed.',
-    'The DataFix CSV Cleaner opens a CSV file entirely in your browser. Preview every row with row numbers, find exact duplicate records, review each duplicate set before deleting anything, and download a cleaned CSV (UTF-8 with a BOM for spreadsheet compatibility) or an Excel XLSX file. Your file is processed locally and is never uploaded to a server.',
-    ['Detect exact duplicate rows across all columns', 'Review duplicate sets, row numbers and values before removing anything', 'Keep the first occurrence and restore the original at any time', 'Download a cleaned CSV or XLSX file', 'Automatic delimiter detection (comma, semicolon, tab) and UTF-8/UTF-16 handling'],
+    'The DataFix CSV Cleaner opens a CSV file entirely in your browser. Preview every row with row numbers, trim whitespace, remove blank rows, find exact duplicate records, review each duplicate set before deleting anything, and download a cleaned CSV (UTF-8 with a BOM for spreadsheet compatibility) or an Excel XLSX file. Your file is processed locally and is never uploaded to a server.',
+    ['Trim leading and trailing whitespace from headers and cells', 'Remove completely blank rows', 'Detect exact duplicate rows across all columns', 'Review duplicate sets, row numbers and values before removing anything', 'Keep the first occurrence and restore the original at any time', 'Download a cleaned CSV or XLSX file', 'Automatic delimiter detection (comma, semicolon, tab) and UTF-8/UTF-16 handling'],
   ),
   toolRoute('/excel-cleaner', 'Excel Cleaner',
     `Excel Cleaner Online ${EM} Clean XLSX & Remove Duplicates Free ${middot} DataFix`,
     'Clean Excel files free in your browser: pick a worksheet, preview rows, remove duplicates and download clean XLSX or CSV. Your file is never uploaded.',
-    'The DataFix Excel Cleaner opens an Excel workbook in your browser. Choose the worksheet you need, preview every row, detect and remove duplicate records, and download a clean XLSX or CSV file. Parsing runs in a local Web Worker, so even large workbooks never leave your device.',
-    ['Choose any worksheet when a workbook has multiple sheets', 'Preview all rows with counts before making changes', 'Remove exact duplicate rows and keep the first occurrence', 'Export cleaned data as XLSX or CSV', 'Works with displayed cell values from .xlsx files up to 25 MB'],
+    'The DataFix Excel Cleaner opens an Excel workbook in your browser. Choose the worksheet you need, preview every row, trim whitespace, remove blank and duplicate rows, and download a clean XLSX or CSV file. Parsing runs in a local Web Worker, so even large workbooks never leave your device.',
+    ['Choose any worksheet when a workbook has multiple sheets', 'Preview all rows with counts before making changes', 'Trim whitespace and remove blank rows with Quick clean actions', 'Remove exact duplicate rows and keep the first occurrence', 'Export cleaned data as XLSX or CSV', 'Works with displayed cell values from .xlsx files up to 25 MB'],
   ),
   toolRoute('/excel-to-csv', 'Excel to CSV',
     `Excel to CSV Converter Online ${EM} Convert XLSX to CSV Free ${middot} DataFix`,

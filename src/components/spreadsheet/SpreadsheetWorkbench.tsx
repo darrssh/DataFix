@@ -6,6 +6,8 @@ import {
   FileText,
   Loader2,
   RotateCcw,
+  Rows3,
+  Scissors,
   ShieldCheck,
   Sparkles,
   Upload,
@@ -28,7 +30,11 @@ import { downloadDataset } from '../../lib/export'
 import { validateSelectedFile } from '../../lib/files'
 import {
   analyzeDuplicates,
+  countBlankRows,
+  countUntrimmedCells,
+  removeBlankRows,
   removeDuplicateRows,
+  trimDatasetWhitespace,
   validateDataset,
 } from '../../lib/spreadsheet'
 import { useSpreadsheetParser } from '../../lib/useSpreadsheetParser'
@@ -59,6 +65,8 @@ interface RemovalSummary {
   removedCount: number
   beforeCount: number
   afterCount: number
+  title?: string
+  message?: string
 }
 
 const modeStartTab: Record<WorkbenchMode, WorkbenchTab> = {
@@ -95,6 +103,10 @@ export function SpreadsheetWorkbench({
 
   const showDuplicates = mode !== 'convert'
   const showValidation = mode === 'validate'
+  const showCleanup = mode === 'clean' || mode === 'duplicates'
+  const blankRowCount = showCleanup && working ? countBlankRows(working) : 0
+  const untrimmedCellCount =
+    showCleanup && working ? countUntrimmedCells(working) : 0
   const hasChanges =
     Boolean(original && working) && original?.id !== working?.id
 
@@ -187,6 +199,39 @@ export function SpreadsheetWorkbench({
     setConfirmOpen(false)
     setPage(1)
     setActiveTab('preview')
+  }
+
+  const handleTrimWhitespace = () => {
+    if (!working) return
+    const changed = countUntrimmedCells(working)
+    if (changed === 0) return
+    const next = trimDatasetWhitespace(working)
+    setWorking(next)
+    setAnalysis(analyzeDuplicates(next))
+    setRemoval({
+      removedCount: changed,
+      beforeCount: working.rows.length,
+      afterCount: next.rows.length,
+      title: `${pluralize(changed, 'cell')} trimmed`,
+      message: `Whitespace was trimmed from ${formatNumber(changed)} cells (headers included). The original file data is still in memory and has not been modified.`,
+    })
+    setPage(1)
+  }
+
+  const handleRemoveBlankRows = () => {
+    if (!working) return
+    const removed = countBlankRows(working)
+    if (removed === 0) return
+    const next = removeBlankRows(working)
+    setWorking(next)
+    setAnalysis(analyzeDuplicates(next))
+    setRemoval({
+      removedCount: removed,
+      beforeCount: working.rows.length,
+      afterCount: next.rows.length,
+      title: `${pluralize(removed, 'blank row')} removed`,
+    })
+    setPage(1)
   }
 
   const handleRestore = () => {
@@ -439,7 +484,10 @@ export function SpreadsheetWorkbench({
       {removal ? (
         <Alert
           tone="success"
-          title={`${pluralize(removal.removedCount, 'duplicate row')} removed`}
+          title={
+            removal.title ??
+            `${pluralize(removal.removedCount, 'duplicate row')} removed`
+          }
           action={
             <Button variant="secondary" size="sm" onClick={handleRestore}>
               <RotateCcw className="size-4" aria-hidden="true" />
@@ -447,10 +495,14 @@ export function SpreadsheetWorkbench({
             </Button>
           }
         >
-          {formatNumber(removal.beforeCount)} rows became{' '}
-          {formatNumber(removal.afterCount)}. The original file data is still
-          in memory and has not been modified. Download the cleaned version
-          above when you are ready.
+          {removal.message ?? (
+            <>
+              {formatNumber(removal.beforeCount)} rows became{' '}
+              {formatNumber(removal.afterCount)}. The original file data is
+              still in memory and has not been modified. Download the cleaned
+              version above when you are ready.
+            </>
+          )}
         </Alert>
       ) : null}
 
@@ -469,6 +521,35 @@ export function SpreadsheetWorkbench({
         duplicateCount={analysis.duplicateRowCount}
         showDuplicates={showDuplicates}
       />
+
+      {showCleanup ? (
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-3">
+          <span className="text-sm font-semibold text-slate-900">
+            Quick clean:
+          </span>
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={untrimmedCellCount === 0}
+            onClick={handleTrimWhitespace}
+          >
+            <Scissors className="size-4" aria-hidden="true" />
+            Trim whitespace ({formatNumber(untrimmedCellCount)})
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            disabled={blankRowCount === 0}
+            onClick={handleRemoveBlankRows}
+          >
+            <Rows3 className="size-4" aria-hidden="true" />
+            Remove blank rows ({formatNumber(blankRowCount)})
+          </Button>
+          <span className="text-xs text-slate-500">
+            Applies to the working copy only - restore the original anytime.
+          </span>
+        </div>
+      ) : null}
 
       <div className="rounded-2xl border border-slate-200 bg-white">
         {visibleTabs.length > 1 ? (
