@@ -249,7 +249,7 @@ export function convertWooCommerceToShopify(
     warnings.push(
       `${variationCount} variable or variation ${
         variationCount === 1 ? 'row was' : 'rows were'
-      } skipped. This Phase 1 converter supports simple products; variant products need manual mapping in Shopify.`,
+      } skipped. This converter supports simple products; variant products need manual mapping in Shopify.`,
     )
   }
   if (missingNameCount > 0) {

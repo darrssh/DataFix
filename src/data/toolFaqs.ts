@@ -137,7 +137,7 @@ export const toolFaqs: Record<string, ToolFaq[]> = {
     {
       question: 'Which products are converted?',
       answer:
-        'Simple products are mapped to Shopify-ready columns (title, SKU, price, stock, images). Variable products and variations are reported as skipped in Phase 1 - never silently dropped.',
+        'Simple products are mapped to Shopify-ready columns (title, SKU, price, stock, images). Variable products and variations are reported as skipped - never silently dropped.',
     },
     {
       question: 'What should I do with variable products?',

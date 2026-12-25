@@ -1,5 +1,6 @@
+import { Fragment } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { AdSlot } from '../components/ads/AdSlot'
+import { ResponsiveAd } from '../components/ads/ResponsiveAd'
 import { getBlogPost } from '../data/blogPosts'
 import { usePageMeta } from '../lib/usePageMeta'
 import { NotFoundPage } from './NotFoundPage'
@@ -42,24 +43,29 @@ export function BlogPostPage() {
       </p>
 
       <div className="mt-8 space-y-8">
-        {post.sections.map((section) => (
-          <section key={section.heading}>
-            <h2 className="text-xl font-semibold text-slate-900">
-              {section.heading}
-            </h2>
-            {section.paragraphs.map((paragraph, index) => (
-              <p
-                key={index}
-                className="mt-3 leading-7 text-slate-700"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </section>
+        {post.sections.map((section, sectionIndex) => (
+          <Fragment key={section.heading}>
+            <section>
+              <h2 className="text-xl font-semibold text-slate-900">
+                {section.heading}
+              </h2>
+              {section.paragraphs.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="mt-3 leading-7 text-slate-700"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </section>
+            {sectionIndex === 0 ? (
+              <ResponsiveAd placement="article" />
+            ) : null}
+          </Fragment>
         ))}
       </div>
 
-      <AdSlot className="mt-10" />
+      <ResponsiveAd placement="article" className="mt-10" />
 
       <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <p className="font-semibold text-slate-900">Try it now</p>

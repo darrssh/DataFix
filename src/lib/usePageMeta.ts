@@ -77,7 +77,9 @@ export function usePageMeta(
       document.head.appendChild(created)
     }
 
-    const origin = window.location.origin
+    // Canonical origin is always the production domain, never the
+    // dev/preview origin the SPA happens to be served from.
+    const origin = 'https://datafix.kannada.life'
     const rawPath = window.location.pathname
     const path =
       rawPath.length > 1 && rawPath.endsWith('/')
@@ -115,44 +117,15 @@ export function usePageMeta(
     upsertPreconnect('https://fonts.googleapis.com')
     upsertPreconnect('https://fonts.gstatic.com')
 
-    const existingScript = document.querySelector(
-      'script[type="application/ld+json"][data-datafix]',
-    )
-    if (existingScript) {
-      existingScript.remove()
-    }
-    const ldScript = document.createElement('script')
-    ldScript.type = 'application/ld+json'
-    ldScript.setAttribute('data-datafix', '')
-    ldScript.textContent = JSON.stringify({
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'Organization',
-          '@id': `${origin}/#organization`,
-          name: 'DataFix',
-          url: `${origin}/`,
-          logo: `${origin}/icon-512.png`,
-          email: 'support@kannada.life',
-        },
-        {
-          '@type': 'WebSite',
-          '@id': `${origin}/#website`,
-          name: 'DataFix',
-          url: `${origin}/`,
-          inLanguage: 'en',
-          publisher: { '@id': `${origin}/#organization` },
-        },
-      ],
-    })
-    document.head.appendChild(ldScript)
+    // Organization/WebSite JSON-LD is static in index.html (and per-route
+    // schema is prerendered), so it is intentionally not re-injected here:
+    // injecting a second copy client-side would duplicate @id nodes.
 
     return () => {
       document.title = previousTitle
       if (meta && previousDescription !== undefined) {
         meta.content = previousDescription
       }
-      ldScript.remove()
     }
   }, [title, description, robots, type])
 }

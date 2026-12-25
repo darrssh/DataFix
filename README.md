@@ -72,7 +72,7 @@ npm run preview
 npm test
 ```
 
-The test suite creates CSV and XLSX data in memory and verifies parsing, duplicate detection, duplicate removal, validation, comparison, exports, file validation and Shopify mapping. Current result: **20 tests passing**.
+The test suite creates CSV and XLSX data in memory and verifies parsing, duplicate detection, duplicate removal, validation, comparison, exports, file validation and Shopify mapping. Current result: **27 tests passing**.
 
 ### Generate fresh sample files
 
@@ -170,12 +170,26 @@ A row is a duplicate only when every column matches exactly, including whitespac
 | `/contact` | Contact |
 | `/privacy` | Privacy Policy |
 | `/terms` | Terms of Service |
+| `/pricing` | Pricing (free tools + Pro/Business waitlist) |
+| `/blog` | Blog index |
+| `/blog/:slug` | Blog guides (6 tutorials) |
 
 Production domain: `https://datafix.kannada.life`. `npm run build` ends with a prerender step (`scripts/prerender.mjs`) that writes a real HTML file with its own title, meta description, canonical, Open Graph tags and structured data for every route (plus `sitemap.xml`, `robots.txt`, `llms.txt` and `rss.xml`), so search engines and AI crawlers that do not run JavaScript can read every page. Hosts must serve those files for their pretty URLs and fall back to `index.html` for unknown routes - `public/_redirects` (explicit per-route rules plus a catch-all) covers Cloudflare Pages and Netlify. GitHub Pages is also supported via `.github/workflows/deploy.yml`, which builds with `PAGES_FLAT=1` (flat per-route `.html` files plus a `404.html` fallback) and publishes `public/CNAME` (`datafix.kannada.life`); a custom domain is required there, since project-site subpaths would break root-relative asset paths. See `docs/SEO.md` for the full deployment, search-engine submission and directory-listing playbook.
 
 ## Privacy
 
-Files are processed in the browser tab. The app has no authentication, backend API, database, payment integration or AI service in Phase 1. See `/privacy` for the full policy. The contact form uses a `mailto:` link rather than a server endpoint.
+Files are processed in the browser tab. The app has no authentication, backend API, database, payment integration or AI service. See `/privacy` for the full policy (including analytics and advertising disclosures). The contact form uses a `mailto:` link rather than a server endpoint.
+
+## Advertising configuration (dormant until approved)
+
+Google AdSense components (`AdSenseScript`, `AdUnit`, `ResponsiveAd`,
+`AdvertisementPlaceholder` in `src/components/ads/`) are wired into the
+homepage, tool pages and blog articles but render nothing until a real
+`VITE_ADSENSE_CLIENT` is set at build time. A Google-certified CMP
+script (`VITE_GOOGLE_CMP_SCRIPT_URL`, Funding Choices) loads before
+AdSense when configured. Full setup sequence, placement rules and the
+manual account steps: **`docs/ADSENSE.md`**. Never hardcode a publisher
+ID or an ads.txt seller line.
 
 ## Scripts
 

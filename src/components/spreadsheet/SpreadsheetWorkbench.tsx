@@ -26,6 +26,7 @@ import type {
   SpreadsheetDataset,
 } from '../../types/spreadsheet'
 import { FILE_LABELS } from '../../types/spreadsheet'
+import { toolFromPath, trackEvent } from '../../lib/analytics'
 import { downloadDataset } from '../../lib/export'
 import { validateSelectedFile } from '../../lib/files'
 import {
@@ -188,6 +189,10 @@ export function SpreadsheetWorkbench({
 
   const handleConfirmRemoval = () => {
     if (!working || !analysis) return
+    trackEvent('clean_complete', {
+      action: 'remove_duplicates',
+      tool: toolFromPath(),
+    })
     const next = removeDuplicateRows(working, analysis)
     setWorking(next)
     setAnalysis(analyzeDuplicates(next))
@@ -205,6 +210,10 @@ export function SpreadsheetWorkbench({
     if (!working) return
     const changed = countUntrimmedCells(working)
     if (changed === 0) return
+    trackEvent('clean_complete', {
+      action: 'trim_whitespace',
+      tool: toolFromPath(),
+    })
     const next = trimDatasetWhitespace(working)
     setWorking(next)
     setAnalysis(analyzeDuplicates(next))
@@ -222,6 +231,10 @@ export function SpreadsheetWorkbench({
     if (!working) return
     const removed = countBlankRows(working)
     if (removed === 0) return
+    trackEvent('clean_complete', {
+      action: 'remove_blank_rows',
+      tool: toolFromPath(),
+    })
     const next = removeBlankRows(working)
     setWorking(next)
     setAnalysis(analyzeDuplicates(next))

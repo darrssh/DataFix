@@ -15,6 +15,7 @@ import { Logo } from '../ui/Logo'
 
 const primaryLinks = [
   { label: 'How it works', to: '/#how-it-works' },
+  { label: 'Blog', to: '/blog' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ]

@@ -22,7 +22,7 @@ const principles = [
   {
     icon: LockKeyhole,
     title: 'Local by default',
-    text: 'Phase 1 runs entirely in the browser. There is no file upload endpoint, no account and no stored copy of your spreadsheet.',
+    text: 'DataFix runs entirely in the browser. There is no file upload endpoint, no account and no stored copy of your spreadsheet.',
   },
   {
     icon: ShieldCheck,
@@ -86,6 +86,12 @@ export function AboutPage() {
                   working copy and produce clean CSV or Excel files you can
                   inspect before import.
                 </p>
+                <p>
+                  It is built for operations teams, store owners, analysts
+                  and support staff who prepare imports by hand — anyone who
+                  needs a trustworthy customer list, order export or product
+                  catalogue without uploading it to an unknown server first.
+                </p>
               </div>
             </div>
 
@@ -96,7 +102,7 @@ export function AboutPage() {
                   aria-hidden="true"
                 />
                 <p className="text-sm font-semibold text-slate-900">
-                  What Phase 1 includes
+                  What DataFix includes today
                 </p>
               </div>
               <ul className="mt-4 space-y-3">
@@ -121,8 +127,9 @@ export function AboutPage() {
                 ))}
               </ul>
               <p className="mt-5 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-500">
-                Authentication, cloud storage, payments and AI-assisted cleaning
-                are intentionally out of scope for this phase.
+                Authentication, cloud storage and AI-assisted cleaning are
+                intentionally out of scope. Paid plans are on the pricing
+                page as a waitlist only — nothing is for sale yet.
               </p>
             </div>
           </div>

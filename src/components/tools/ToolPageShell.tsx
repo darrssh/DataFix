@@ -36,6 +36,7 @@ const TOOL_GUIDES: Record<string, { href: string; label: string }> = {
     label: 'Guide: WooCommerce to Shopify product CSV migration',
   },
 }
+import { ResponsiveAd } from '../ads/ResponsiveAd'
 import { trackEvent } from '../../lib/analytics'
 
 const TOOL_SAMPLES: Record<
@@ -175,7 +176,7 @@ export function ToolPageShell({ tool, children, aside }: ToolPageShellProps) {
               </div>
               <p className="mt-2 text-xs leading-5 text-slate-600">
                 Your file is read inside this browser tab. DataFix does not
-                send, store or copy your spreadsheet to a server in Phase 1.
+                send, store or copy your spreadsheet to a server.
               </p>
             </div>
 
@@ -303,6 +304,12 @@ export function ToolPageShell({ tool, children, aside }: ToolPageShellProps) {
               </div>
             </section>
           ) : null}
+        </div>
+
+        {/* Advertisement after all explanatory content — never inside or
+            beside the upload/workbench/download UI above. */}
+        <div className="mt-8">
+          <ResponsiveAd placement="tool" />
         </div>
       </div>
     </div>

@@ -29,6 +29,7 @@ const footerGroups = [
       { label: 'About', to: '/about' },
       { label: 'Contact', to: '/contact' },
       { label: 'Privacy Policy', to: '/privacy' },
+      { label: 'Privacy choices', to: '/privacy#consent-in-the-eea-uk-and-switzerland' },
       { label: 'Terms of Service', to: '/terms' },
       { label: 'Blog', to: '/blog' },
       { label: 'Pricing', to: '/pricing' },

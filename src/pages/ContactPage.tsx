@@ -24,6 +24,7 @@ export function ContactPage() {
   const [message, setMessage] = useState('')
   const [openedMailClient, setOpenedMailClient] = useState(false)
   const [copied, setCopied] = useState(false)
+  const [formError, setFormError] = useState<string | null>(null)
 
   usePageMeta(
     'Contact DataFix \u2014 Support for CSV & Excel Tools',
@@ -32,6 +33,22 @@ export function ContactPage() {
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailPattern.test(email.trim())) {
+      setFormError(
+        'Please enter a valid email address so we can reply to you.',
+      )
+      document.getElementById('contact-email')?.focus()
+      return
+    }
+    if (message.trim().length < 10) {
+      setFormError(
+        'Please add a little more detail (at least 10 characters) — which tool, file type, and what happened.',
+      )
+      document.getElementById('contact-message')?.focus()
+      return
+    }
+    setFormError(null)
     const subject = `[DataFix] ${topic}${name ? ` — ${name}` : ''}`
     const body = [
       `Name: ${name || 'Not provided'}`,
@@ -81,7 +98,7 @@ export function ContactPage() {
               </div>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 This form opens a pre-filled email in your default mail app.
-                DataFix does not have a backend or message database in Phase 1.
+                DataFix does not have a backend or message database.
               </p>
 
               <form className="mt-6 space-y-5" onSubmit={handleSubmit}>
@@ -113,6 +130,7 @@ export function ContactPage() {
                       id="contact-email"
                       type="email"
                       required
+                      aria-invalid={formError ? true : undefined}
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       autoComplete="email"
@@ -154,6 +172,8 @@ export function ContactPage() {
                   <textarea
                     id="contact-message"
                     required
+                    minLength={10}
+                    aria-invalid={formError ? true : undefined}
                     rows={6}
                     value={message}
                     onChange={(event) => setMessage(event.target.value)}
@@ -178,8 +198,20 @@ export function ContactPage() {
                 </div>
               </form>
 
+              {formError ? (
+                <div
+                  role="alert"
+                  className="mt-5 rounded-xl border border-red-200 bg-red-50/70 p-4 text-sm leading-6 text-red-900"
+                >
+                  {formError}
+                </div>
+              ) : null}
+
               {openedMailClient ? (
-                <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-6 text-emerald-900">
+                <div
+                  role="status"
+                  className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 text-sm leading-6 text-emerald-900"
+                >
                   Your mail app should open with the message prepared. If it did
                   not, email us directly at{' '}
                   <a

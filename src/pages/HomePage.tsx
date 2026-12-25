@@ -15,6 +15,7 @@ import {
   Upload,
   Wand2,
 } from 'lucide-react'
+import { ResponsiveAd } from '../components/ads/ResponsiveAd'
 import { FileDropzone } from '../components/spreadsheet/FileDropzone'
 import { ToolCard } from '../components/tools/ToolCard'
 import { Badge } from '../components/ui/Badge'
@@ -33,7 +34,7 @@ const faqs = [
   {
     question: 'Are my files uploaded to a server?',
     answer:
-      'No. DataFix reads and processes CSV and XLSX files inside your browser. Worker threads handle parsing and duplicate analysis locally. No file content is sent to DataFix or any third party in Phase 1.',
+      'No. DataFix reads and processes CSV and XLSX files inside your browser. Worker threads handle parsing and duplicate analysis locally. No file content is sent to DataFix or to any third party.',
   },
   {
     question: 'How does duplicate detection work?',
@@ -390,7 +391,7 @@ function PrivacySection() {
             </h2>
             <p className="mt-4 text-[15px] leading-7 text-slate-600">
               DataFix processes files with browser APIs and a local Web Worker.
-              There is no upload endpoint in Phase 1, no account and no stored
+              There is no upload endpoint, no account and no stored
               file history. Close the tab and the file is gone from the app.
             </p>
             <Link
@@ -411,7 +412,7 @@ function PrivacySection() {
                 'Files are never sent to a DataFix server.',
                 'Changes are never applied without a review step.',
                 'Original parsed data stays available for restoration.',
-                'No account, tracking pixel or cloud file history is required.',
+                'No account or cloud file history is required to use the tools.',
               ].map((item) => (
                 <li
                   key={item}
@@ -549,6 +550,11 @@ export function HomePage() {
       <Hero />
       <TrustStrip />
       <PopularTools />
+      <section className="bg-white pb-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ResponsiveAd placement="home" />
+        </div>
+      </section>
       <CategorySection
         eyebrow="CSV tools"
         title="Work with CSV without the guesswork"
@@ -577,42 +583,81 @@ export function HomePage() {
         ]}
         tone="slate"
       />
+      <section className="bg-white py-4">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ResponsiveAd placement="home" />
+        </div>
+      </section>
       <HowItWorks />
       <PrivacySection />
       <FaqSection />
       <FinalCta />
-      <section id="keywords" className="py-12 border-y border-slate-200 bg-white">
+      <section id="popular-tasks" className="border-y border-slate-200 bg-white py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-6">Key functions people search for</h2>
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div>
-              <h3 className="font-semibold text-slate-700">remove duplicate rows from csv</h3>
-              <p className="text-sm text-slate-500">Use DataFix’s Remove Duplicates tool to find and eliminate exact duplicate rows.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-700">compare two csv files</h3>
-              <p className="text-sm text-slate-500">Quickly spot added, removed and unchanged rows between two files.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-700">convert csv to excel</h3>
-              <p className="text-sm text-slate-500">Transform a CSV into a clean XLSX workbook with one click.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-700">validate csv structure</h3>
-              <p className="text-sm text-slate-500">Check for empty headers, ragged rows, whitespace and duplicate column names.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-700">woocommerce to shopify csv</h3>
-              <p className="text-sm text-slate-500">Map simple WooCommerce products to Shopify product CSV format.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-700">excel cleanup</h3>
-              <p className="text-sm text-slate-500">Open an XLSX, select a sheet, remove duplicates and export a cleaned file.</p>
-            </div>
-            <div>
-              <h3 className="font-semibold text-slate-700">clean csv before import</h3>
-              <p className="text-sm text-slate-500">Ensure your file is properly formatted before importing into another system.</p>
-            </div>
+          <h2 className="mb-2 text-2xl font-bold text-slate-900">
+            Popular tasks, done in your browser
+          </h2>
+          <p className="mb-6 max-w-2xl text-sm leading-6 text-slate-600">
+            Start from the job you actually have. Each tool previews your
+            file before anything changes, and none of them uploads it.
+          </p>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                title: 'Remove duplicate rows from a CSV',
+                text: 'Find exact duplicate rows, review each set, and download the cleaned file.',
+                to: '/remove-duplicates',
+              },
+              {
+                title: 'Compare two CSV files',
+                text: 'Spot added, removed and unchanged rows between two exports.',
+                to: '/compare-csv-files',
+              },
+              {
+                title: 'Convert CSV to Excel',
+                text: 'Preview the parsed data, then download a clean XLSX workbook.',
+                to: '/csv-to-excel',
+              },
+              {
+                title: 'Validate a CSV before import',
+                text: 'Check headers, blank rows, whitespace and ragged rows first.',
+                to: '/csv-validator',
+              },
+              {
+                title: 'Move WooCommerce products to Shopify',
+                text: 'Map simple products to a Shopify-ready CSV, locally.',
+                to: '/woocommerce-to-shopify',
+              },
+              {
+                title: 'Clean an Excel workbook',
+                text: 'Choose a sheet, remove blank and duplicate rows, and export.',
+                to: '/excel-cleaner',
+              },
+              {
+                title: 'Clean a CSV before importing it',
+                text: 'Trim whitespace, drop blank rows and export a tidy file.',
+                to: '/csv-cleaner',
+              },
+              {
+                title: 'Convert Excel to CSV',
+                text: 'Turn one worksheet into a clean UTF-8 CSV download.',
+                to: '/excel-to-csv',
+              },
+            ].map((task) => (
+              <div key={task.to}>
+                <h3 className="font-semibold text-slate-800">
+                  <Link
+                    to={task.to}
+                    className="text-blue-700 underline-offset-2 hover:underline"
+                  >
+                    {task.title}
+                  </Link>
+                </h3>
+                <p className="mt-1 text-sm leading-6 text-slate-500">
+                  {task.text}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

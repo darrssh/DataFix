@@ -107,7 +107,7 @@ export const blogPosts: BlogPost[] = [
       {
         heading: 'Simple products first, variations second',
         paragraphs: [
-          'Phase 1 of the converter handles simple products. Variable products and their variations are reported as skipped - never silently dropped - because Shopify models variations differently (as variants under one product) and a blind mapping can corrupt structured data.',
+          'The converter handles simple products. Variable products and their variations are reported as skipped - never silently dropped - because Shopify models variations differently (as variants under one product) and a blind mapping can corrupt structured data.',
           'Convert your simple products first and import them, then handle each variable product deliberately: group its variations in Shopify and map options such as size or colour by hand using the original export as reference.',
         ],
       },
@@ -188,6 +188,41 @@ export const blogPosts: BlogPost[] = [
           'Keep one untouched copy of the original export until the import is verified.',
           'Import a handful of rows into a draft product first and confirm prices, SKUs and images look right.',
           'Reconcile counts afterwards: rows in the CSV versus products created in Shopify.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'fix-csv-import-errors',
+    title: 'CSV Import Errors: Fix Headers, Blank Rows and Duplicates Before You Import',
+    excerpt:
+      'Most failed CSV imports are structural, not mysterious: blank or duplicated headers, ragged rows, stray whitespace and duplicate records. A validator-first workflow catches all of them before the destination system rejects the file.',
+    description:
+      'Fix common CSV import errors before importing: blank or duplicated headers, ragged rows, stray whitespace and duplicate rows, using a local validator and cleaner workflow that works for Shopify, CRMs and mailing lists.',
+    date: '2026-12-25',
+    toolHref: '/csv-validator',
+    toolLabel: 'CSV Validator tool',
+    sections: [
+      {
+        heading: 'The five errors behind most failed imports',
+        paragraphs: [
+          'Blank or duplicated header names make it impossible for the destination to map columns reliably, so imports fail outright or silently drop a column. Ragged rows — rows with fewer or more cells than the header, usually from an unquoted comma — shift every value after the stray delimiter into the wrong column.',
+          'Blank rows and stray whitespace look harmless in a spreadsheet but create empty records and mismatched values in the destination. Duplicate records inflate counts, and in a mailing list they mean the same person gets emailed twice.',
+        ],
+      },
+      {
+        heading: 'A validator-first workflow',
+        paragraphs: [
+          'Open the CSV Validator and load the file. It reports blank or duplicated headers, blank rows, whitespace problems, ragged rows and duplicate records in one report — locally in your browser, so customer and order data never leaves your device.',
+          'Fix what it flags: remove blank rows and trim whitespace with the CSV Cleaner quick actions, review and remove duplicate rows there, then run the validator again on the cleaned file. Only import once the second report is clean.',
+        ],
+      },
+      {
+        heading: 'Before you import anywhere',
+        paragraphs: [
+          'Keep an untouched copy of the original export until the import is verified in the destination system. Test with a small batch first when the platform allows it — a handful of rows is enough to confirm headers mapped correctly.',
+          'Reconcile counts afterwards: rows in the cleaned file versus records created, including any rows you deliberately removed. If the numbers do not match, the validator report and the original file are your audit trail.',
+          'For store migrations the same checks apply with store-specific stakes: duplicate SKUs and ragged product rows are the errors that break Shopify product imports, so validate before you upload there too.',
         ],
       },
     ],

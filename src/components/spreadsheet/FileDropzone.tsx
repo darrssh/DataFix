@@ -5,7 +5,7 @@ import type { FileKind } from '../../types/spreadsheet'
 import { FILE_LIMITS, FILE_LABELS } from '../../types/spreadsheet'
 import { acceptFor, validateSelectedFile } from '../../lib/files'
 import { formatBytes, cn } from '../../lib/utils'
-import { trackEvent } from '../../lib/analytics'
+import { toolFromPath, trackEvent } from '../../lib/analytics'
 import { Alert } from '../ui/Alert'
 
 interface FileDropzoneProps {
@@ -60,6 +60,7 @@ export function FileDropzone({
     trackEvent('file_selected', {
       file_kind: file.name.split('.').pop()?.toLowerCase() ?? 'unknown',
       file_size_mb: Math.round((file.size / (1024 * 1024)) * 100) / 100,
+      tool: toolFromPath(),
     })
     onFile(file)
   }

@@ -1,3 +1,6 @@
 # DataFix ads.txt
-# After AdSense approval, replace this comment with your seller line, e.g.:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# No advertising is enabled yet, so there is intentionally no seller record.
+# After AdSense approval, replace this file with the exact record shown in
+# the AdSense dashboard (Sites > datafix.kannada.life > ads.txt), e.g. a
+# line in the form: google.com, pub-<your id>, DIRECT, <tag id>.
+# Do not publish a made-up publisher ID. See docs/ADSENSE.md.

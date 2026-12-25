@@ -10,8 +10,12 @@
 /contact  /contact/index.html  200
 /privacy  /privacy/index.html  200
 /terms  /terms/index.html  200
+/pricing  /pricing/index.html  200
 /blog  /blog/index.html  200
 /blog/remove-duplicates-csv  /blog/remove-duplicates-csv/index.html  200
 /blog/compare-csv-files  /blog/compare-csv-files/index.html  200
 /blog/woocommerce-shopify  /blog/woocommerce-shopify/index.html  200
+/blog/excel-to-csv-guide  /blog/excel-to-csv-guide/index.html  200
+/blog/validate-csv-before-shopify-import  /blog/validate-csv-before-shopify-import/index.html  200
+/blog/fix-csv-import-errors  /blog/fix-csv-import-errors/index.html  200
 /*  /index.html  200

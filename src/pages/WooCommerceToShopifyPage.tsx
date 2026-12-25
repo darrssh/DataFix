@@ -103,7 +103,7 @@ export function WooCommerceToShopifyPage() {
             ))}
           </div>
           <p className="mt-3 border-t border-slate-100 pt-3 text-[11px] leading-5 text-slate-500">
-            Simple products are supported in Phase 1. Variable products and
+            Simple products are supported. Variable products and
             individual variations require manual mapping.
           </p>
         </div>

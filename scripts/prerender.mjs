@@ -112,7 +112,7 @@ const ROUTES = [
   toolRoute('/woocommerce-to-shopify', 'WooCommerce to Shopify',
     `WooCommerce to Shopify Converter ${EM} Free Product CSV Migration ${middot} DataFix`,
     'Convert WooCommerce product exports to Shopify-ready CSVs free: maps titles, SKUs, prices, stock and images in your browser. No data leaves your device.',
-    'Moving your catalogue from WooCommerce to Shopify? DataFix converts a WooCommerce product export into a Shopify-ready product CSV, mapping product names, SKUs, prices, stock levels and images locally in your browser. Simple products are converted in Phase 1; variable and variation rows are clearly reported as skipped rather than silently dropped.',
+    'Moving your catalogue from WooCommerce to Shopify? DataFix converts a WooCommerce product export into a Shopify-ready product CSV, mapping product names, SKUs, prices, stock levels and images locally in your browser. Simple products are converted; variable and variation rows are clearly reported as skipped rather than silently dropped.',
     ['Maps titles, SKUs, prices, stock and images to Shopify columns', 'Preview mapped rows before downloading', 'Variable-product rows reported, never silently dropped', 'Runs locally - catalogue data stays on your device', 'Download a Shopify-ready product CSV'],
   ),
   {
@@ -139,7 +139,7 @@ const ROUTES = [
     description: 'DataFix privacy policy: your CSV and Excel files are processed locally in your browser and never uploaded. Learn what is and is not collected, and why.',
     h1: 'Privacy Policy',
     lead: 'DataFix processes CSV and Excel files locally in your browser tab. File content is not sent to a DataFix server, is not stored in the cloud, and is discarded when you close the tab. This page summarises the policy; the full policy text is shown in the app.',
-    bullets: ['No server upload of spreadsheet content, ever', 'No accounts, profiles or stored file history', 'Anonymous, privacy-first analytics only (no file data)'],
+    bullets: ['No server upload of spreadsheet content, ever', 'No accounts, profiles or stored file history', 'Cookieless analytics; advertising (when enabled) never receives file contents', 'EEA/UK/Switzerland consent via a Google-certified CMP'],
     priority: '0.4', changefreq: 'monthly',
   },
   {
@@ -205,7 +205,7 @@ const ROUTES = [
     toolHref: '/woocommerce-to-shopify', toolLabel: 'WooCommerce to Shopify tool',
     sections: [
       ['What has to map across', ['A WooCommerce export and a Shopify product import agree on the basics - product title, SKU, price, stock quantity and image URLs - but the column names and conventions differ. The converter maps those core fields into the expected Shopify columns so the import succeeds without manual column surgery.', 'Check the generated preview before downloading: it shows exactly which of your columns were mapped and which product rows were included or skipped.']],
-      ['Simple products first, variations second', ['Phase 1 of the converter handles simple products. Variable products and their variations are reported as skipped - never silently dropped - because Shopify models variations differently (as variants under one product) and a blind mapping can corrupt structured data.', 'Convert your simple products first and import them, then handle each variable product deliberately: group its variations in Shopify and map options such as size or colour by hand using the original export as reference.']],
+      ['Simple products first, variations second', ['The converter handles simple products. Variable products and their variations are reported as skipped - never silently dropped - because Shopify models variations differently (as variants under one product) and a blind mapping can corrupt structured data.', 'Convert your simple products first and import them, then handle each variable product deliberately: group its variations in Shopify and map options such as size or colour by hand using the original export as reference.']],
       ['Before you import: a short checklist', ['Back up the WooCommerce export and keep it until the Shopify catalogue is verified.', 'Import into a draft or test product first and confirm prices, SKUs and images render correctly.', 'Reconcile counts: products in the export versus products after import, including the skipped variable rows you still owe a home.']],
     ],
     priority: '0.7', changefreq: 'monthly',
@@ -235,6 +235,20 @@ const ROUTES = [
       ['The CSV errors that break Shopify imports', ['Shopify product imports fail most often on structural problems, not content: missing or renamed header columns, duplicated SKUs within one file, blank rows sneaking in from spreadsheet edits, and ragged rows where a stray comma splits one field into two columns.', 'Each one costs a failed upload cycle - and a partially imported catalogue if you only notice afterwards.']],
       ['Validate first, import second', ['Open the CSV Validator and load the file. It reports blank or duplicated headers, blank rows, stray whitespace, ragged rows with missing or extra cells, and duplicate records - all locally in your browser.', 'Fix what the report flags: use the CSV Cleaner to remove duplicate rows and blank lines, re-check the cleaned file with the validator, and only then import into Shopify.']],
       ['Pre-import checklist', ['Keep one untouched copy of the original export until the import is verified.', 'Import a handful of rows into a draft product first and confirm prices, SKUs and images look right.', 'Reconcile counts afterwards: rows in the CSV versus products created in Shopify.']],
+    ],
+    priority: '0.7', changefreq: 'monthly',
+  },
+  {
+    path: '/blog/fix-csv-import-errors', name: 'CSV Import Errors: Fix Headers, Blank Rows and Duplicates Before You Import',
+    kind: 'article', type: 'article', date: '2026-12-25',
+    title: `CSV Import Errors: Fix Headers, Blank Rows and Duplicates Before You Import ${middot} DataFix`,
+    description: 'Fix common CSV import errors before importing: blank or duplicated headers, ragged rows, stray whitespace and duplicate rows, using a local validator and cleaner workflow that works for Shopify, CRMs and mailing lists.',
+    h1: 'CSV Import Errors: Fix Headers, Blank Rows and Duplicates Before You Import',
+    toolHref: '/csv-validator', toolLabel: 'CSV Validator tool',
+    sections: [
+      ['The five errors behind most failed imports', ['Blank or duplicated header names make it impossible for the destination to map columns reliably, so imports fail outright or silently drop a column. Ragged rows \u2014 rows with fewer or more cells than the header, usually from an unquoted comma \u2014 shift every value after the stray delimiter into the wrong column.', 'Blank rows and stray whitespace look harmless in a spreadsheet but create empty records and mismatched values in the destination. Duplicate records inflate counts, and in a mailing list they mean the same person gets emailed twice.']],
+      ['A validator-first workflow', ['Open the CSV Validator and load the file. It reports blank or duplicated headers, blank rows, whitespace problems, ragged rows and duplicate records in one report \u2014 locally in your browser, so customer and order data never leaves your device.', 'Fix what it flags: remove blank rows and trim whitespace with the CSV Cleaner quick actions, review and remove duplicate rows there, then run the validator again on the cleaned file. Only import once the second report is clean.']],
+      ['Before you import anywhere', ['Keep an untouched copy of the original export until the import is verified in the destination system. Test with a small batch first when the platform allows it \u2014 a handful of rows is enough to confirm headers mapped correctly.', 'Reconcile counts afterwards: rows in the cleaned file versus records created, including any rows you deliberately removed. If the numbers do not match, the validator report and the original file are your audit trail.', 'For store migrations the same checks apply with store-specific stakes: duplicate SKUs and ragged product rows are the errors that break Shopify product imports, so validate before you upload there too.']],
     ],
     priority: '0.7', changefreq: 'monthly',
   },

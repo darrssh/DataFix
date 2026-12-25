@@ -114,10 +114,10 @@ export function LegalPage({
               </div>
 
               <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 px-5 py-4 text-xs leading-6 text-slate-500">
-                This page describes the Phase 1 DataFix application. It does not
-                replace legal advice for your organisation. Review the policy
-                again when cloud storage, accounts or additional integrations
-                are introduced.
+                This page describes the current DataFix service. It does not
+                replace legal advice for your organisation. Review it again
+                when cloud storage, accounts or additional integrations are
+                introduced.
               </div>
             </div>
           </div>

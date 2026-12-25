@@ -14,7 +14,14 @@ const sections: LegalSection[] = [
     title: 'What DataFix provides',
     paragraphs: [
       'DataFix is a browser-based utility for previewing, cleaning, validating and converting CSV and Excel files. Features include worksheet selection, duplicate-row detection, duplicate removal and CSV/XLSX exports.',
-      'Phase 1 is provided as a local-first tool. It does not include accounts, cloud storage, payment processing, team collaboration or an external file-processing API.',
+      'DataFix is provided as a local-first tool. It does not include accounts, cloud storage, team collaboration or an external file-processing API. Paid plans are described on the pricing page and are not yet for sale.',
+    ],
+  },
+  {
+    title: 'File-processing limitations',
+    paragraphs: [
+      'Supported input formats are .csv and .xlsx files up to 25 MB and 250,000 data rows. The first row is treated as the header row. CSV handling supports UTF-8 and UTF-16 (with a byte-order mark) and comma, semicolon and tab delimiters; other legacy encodings may not decode correctly.',
+      'Exports contain displayed cell values. Formula recalculation, macros, comments, merged-cell styling and workbook formatting are not preserved, and each workbook export contains a single worksheet. The WooCommerce converter maps simple products only in the current version; variable-product rows are reported as skipped, never silently dropped. Always review the preview before downloading and importing.',
     ],
   },
   {
@@ -30,7 +37,7 @@ const sections: LegalSection[] = [
   {
     title: 'Local processing and data loss',
     paragraphs: [
-      'DataFix processes files in your browser and does not upload them to a DataFix server in Phase 1. The application is designed to keep the parsed original available while the tab remains open, but browser crashes, memory limits, refreshing the page or closing the tab can end the session.',
+      'DataFix processes files in your browser and does not upload them to a DataFix server. The application is designed to keep the parsed original available while the tab remains open, but browser crashes, memory limits, refreshing the page or closing the tab can end the session.',
       'Always keep an independent copy of your source file. DataFix is not a backup service and does not guarantee that an in-browser session can be recovered.',
     ],
   },
@@ -41,6 +48,7 @@ const sections: LegalSection[] = [
       'Do not use DataFix to violate privacy, intellectual property, export control or other applicable laws.',
       'Do not process malicious files or use the service to distribute malware.',
       'Do not misrepresent cleaned output as verified by DataFix or as a guarantee of import success.',
+      'Do not click advertisements fraudulently, ask others to click ads, or use automated tools to generate ad impressions or clicks.',
     ],
   },
   {
@@ -101,7 +109,7 @@ export function TermsPage() {
       eyebrow="Legal"
       title="Terms of Service"
       description="The rules that apply when you use DataFix to preview, clean or convert spreadsheet data."
-      updated="December 2, 2026"
+      updated="December 25, 2026"
       icon={<FileText className="size-6" />}
       sections={sections}
     />

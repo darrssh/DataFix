@@ -1,7 +1,7 @@
 import Papa from 'papaparse'
 import type { CellValue, SpreadsheetDataset } from '../types/spreadsheet'
 import { downloadBlob } from './files'
-import { trackEvent } from './analytics'
+import { toolFromPath, trackEvent } from './analytics'
 import {
   createCsvBlob,
   datasetToCsv,
@@ -25,7 +25,7 @@ export function downloadDataset(
   suffix = '-cleaned',
 ): void {
   const filename = exportFileName(dataset.fileName, format, suffix)
-  trackEvent('file_download', { format, suffix })
+  trackEvent('file_download', { format, suffix, tool: toolFromPath() })
 
   if (format === 'csv') {
     downloadBlob(createCsvBlob(datasetToCsv(dataset)), filename)
@@ -46,7 +46,11 @@ export function downloadCsvRows(
   headers: string[],
   rows: CellValue[][],
 ): void {
-  trackEvent('file_download', { format: 'csv', suffix: 'rows' })
+  trackEvent('file_download', {
+    format: 'csv',
+    suffix: 'rows',
+    tool: toolFromPath(),
+  })
   const csv = Papa.unparse(
     {
       fields: headers,
@@ -60,6 +64,10 @@ export function downloadCsvRows(
 }
 
 export function downloadCsvText(filename: string, csv: string): void {
-  trackEvent('file_download', { format: 'csv', suffix: 'text' })
+  trackEvent('file_download', {
+    format: 'csv',
+    suffix: 'text',
+    tool: toolFromPath(),
+  })
   downloadBlob(createCsvBlob(csv), filename)
 }

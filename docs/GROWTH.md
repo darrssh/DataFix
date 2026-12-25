@@ -11,23 +11,28 @@ the differentiator.
 - [x] All 8 tool pages prerendered with unique titles/meta/canonical/schema
 - [x] Downloadable sample-data links on every tool page (/samples/*)
 - [x] Per-tool FAQ sections on every tool page (details/summary)
-- [x] 5 tutorials published (see below) - no thin auto-generated content
+- [x] 6 tutorials published (see below) - no thin auto-generated content
 - [x] /pricing page with Free / Pro / Business tiers and email waitlist
       (Pro tracked via upgrade_click events; no payments yet)
 - [x] Analytics abstraction (src/lib/analytics.ts): events tool_open,
-      file_selected, file_download, upgrade_click sent to Plausible always
-      and to GA4 when VITE_GA_MEASUREMENT_ID is configured
-- [x] AdSense AdSlot component (blog in-article placement), dormant until
-      VITE_ADSENSE_CLIENT is set; never beside upload/clean/download controls
+      file_selected, file_download, clean_complete, upgrade_click (each
+      with the tool slug where relevant) sent to Plausible by default and
+      to GA4 when VITE_GA_MEASUREMENT_ID is configured; GA4 Consent Mode
+      v2 defaults deny ad/analytics storage in EEA/UK/CH until CMP choice
+- [x] AdSense component set (AdSenseScript, AdUnit, ResponsiveAd,
+      AdvertisementPlaceholder): lazy, labelled, CLS-reserved placements
+      on home/tools/blog, dormant until a real VITE_ADSENSE_CLIENT is set;
+      never beside upload/clean/download controls. Setup: docs/ADSENSE.md
 - [x] ads.txt placeholder, IndexNow script, sitemap/robots/llms.txt/RSS
 
-## Tutorials published (5)
+## Tutorials published (6)
 
 1. /blog/remove-duplicates-csv - remove duplicate rows from CSV
 2. /blog/compare-csv-files - compare two CSV files privately
 3. /blog/woocommerce-shopify - WooCommerce to Shopify CSV migration
 4. /blog/excel-to-csv-guide - Excel to CSV without losing data
 5. /blog/validate-csv-before-shopify-import - validate CSV for Shopify
+6. /blog/fix-csv-import-errors - headers, blank rows, ragged rows, duplicates
 
 ## Your account tasks (cannot be done in code)
 
@@ -51,11 +56,12 @@ the differentiator.
 2. Genuine forum answers (r/excel, r/shopify, r/woocommerce) linking the
    relevant tool only when it solves the asked problem.
 3. After 3-5 weeks of indexing/traffic: apply for AdSense
-   (https://adsense.google.com/start/). On approval: set repo Variables
-   VITE_ADSENSE_CLIENT=ca-pub-... (and optional VITE_ADSENSE_SLOT_ARTICLE),
-   replace the comment in public/ads.txt with your real seller line
-   (google.com, pub-..., DIRECT, f08c47fec0942fa0), push, then run
-   `npm run indexnow`. Add more placements only outside tool controls.
+   (https://adsense.google.com/start/). On approval follow
+   docs/ADSENSE.md exactly: Funding Choices CMP script first
+   (VITE_GOOGLE_CMP_SCRIPT_URL), then VITE_ADSENSE_CLIENT (+ optional
+   slot IDs), replace public/ads.txt with the exact dashboard record,
+   push, then run `npm run indexnow`. Placements are already coded only
+   outside tool controls - never add one beside upload/download UI.
 
 ### Premium (after traffic exists)
 
