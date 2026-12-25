@@ -1,0 +1,13 @@
+Customer ID,Name,Email,Company,Country,Notes
+C-1001,Ada Lovelace,ada@example.com,Analytical Engines,UK,Priority customer
+C-1002,Grace Hopper,grace@example.com,US Navy,US,
+C-1003,Alan Turing,alan@example.com,Bletchley Park,UK,
+C-1004,Katherine Johnson,katherine@example.com,NASA,US,Mathematics
+C-1002,Grace Hopper,grace@example.com,US Navy,US,
+C-1005,Linus Torvalds,linus@example.com,Linux Foundation,FI,
+C-1001,Ada Lovelace,ada@example.com,Analytical Engines,UK,Priority customer
+C-1006,Radia Perlman,radia@example.com,Dell EMC,US,
+C-1007,Margaret Hamilton,margaret@example.com,MIT,US,Apollo
+C-1003,Alan Turing,alan@example.com,Bletchley Park,UK,
+C-1008,Barbara Liskov,barbara@example.com,MIT,US,
+C-1001,Ada Lovelace,ada@example.com,Analytical Engines,UK,Priority customer

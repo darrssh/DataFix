@@ -18,6 +18,8 @@
 - [How to Remove Duplicate Rows from CSV Without Losing Data](https://datafix.kannada.life/blog/remove-duplicates-csv): Learn how to remove duplicate rows from a CSV file safely: preview every duplicate set, keep the first occurrence, and download a clean file with no data loss.
 - [Comparing Two CSV Files Locally - A Privacy-First Approach](https://datafix.kannada.life/blog/compare-csv-files): Compare two CSV files side by side without uploading them: see which rows were added, removed or unchanged, and download the differences. 100% private.
 - [Converting WooCommerce Product Exports to Shopify CSV](https://datafix.kannada.life/blog/woocommerce-shopify): Migrate WooCommerce products to Shopify with a clean CSV: field mapping for names, SKUs, prices, stock and images, plus a checklist for variable products.
+- [How to Convert Excel to CSV Without Losing Data](https://datafix.kannada.life/blog/excel-to-csv-guide): Convert Excel to CSV without losing data: choose a worksheet, preview displayed values, preserve leading zeros and special characters, and download a clean UTF-8 CSV locally.
+- [How to Validate a CSV File Before Importing into Shopify](https://datafix.kannada.life/blog/validate-csv-before-shopify-import): Validate a CSV before importing into Shopify: check headers, duplicate SKUs, blank rows and ragged rows with a local report, then clean duplicates before upload.
 - [Blog](https://datafix.kannada.life/blog): All DataFix guides and tutorials.
 
 ## Company

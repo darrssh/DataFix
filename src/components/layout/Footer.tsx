@@ -31,6 +31,7 @@ const footerGroups = [
       { label: 'Privacy Policy', to: '/privacy' },
       { label: 'Terms of Service', to: '/terms' },
       { label: 'Blog', to: '/blog' },
+      { label: 'Pricing', to: '/pricing' },
     ],
   },
 ]

@@ -121,6 +121,77 @@ export const blogPosts: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'excel-to-csv-guide',
+    title: 'How to Convert Excel to CSV Without Losing Data',
+    excerpt:
+      'Convert an Excel worksheet to CSV safely: keep leading zeros, long numbers and special characters intact, and avoid the silent formatting changes spreadsheet apps make on import.',
+    description:
+      'Convert Excel to CSV without losing data: choose a worksheet, preview displayed values, preserve leading zeros and special characters, and download a clean UTF-8 CSV locally.',
+    date: '2026-12-18',
+    toolHref: '/excel-to-csv',
+    toolLabel: 'Excel to CSV tool',
+    sections: [
+      {
+        heading: 'Why Excel-to-CSV conversions lose data',
+        paragraphs: [
+          'Most Excel-to-CSV damage happens after the file is saved, not during the save. When a CSV is reopened in Excel, leading zeros are stripped from codes like 00123, long numbers become rounded scientific notation, dates are reinterpreted, and text starting with formulas or symbols can change meaning.',
+          'A second trap is sheets: Save As CSV only ever writes the active worksheet. Converting the wrong visible sheet is a common silent error in multi-sheet workbooks.',
+        ],
+      },
+      {
+        heading: 'Convert safely with DataFix',
+        paragraphs: [
+          'Open the Excel to CSV tool and drop in your .xlsx file. Choose the exact worksheet in the selector, then preview every row and column before downloading.',
+          'DataFix exports the displayed cell values exactly as parsed, and writes UTF-8 with a BOM so accented characters and symbols survive in other tools. Your workbook is processed locally in a Web Worker - nothing is uploaded.',
+          'Optionally remove exact duplicate rows during the same pass, then download the CSV.',
+        ],
+      },
+      {
+        heading: 'Protect your data after downloading',
+        paragraphs: [
+          'Verify the CSV in a plain text editor, not a spreadsheet app, to confirm leading zeros and long numbers are intact.',
+          'If the destination is a database or import tool, keep codes and IDs as text in the CSV and avoid opening the file in Excel before importing - that is where reformatting usually happens.',
+          'Keep the original .xlsx untouched until the CSV has been imported and checked, so you can always re-export from the source.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'validate-csv-before-shopify-import',
+    title: 'How to Validate a CSV File Before Importing into Shopify',
+    excerpt:
+      'Catch the CSV errors that make Shopify imports fail - bad headers, duplicate SKUs, blank and ragged rows - and fix them before you upload anything.',
+    description:
+      'Validate a CSV before importing into Shopify: check headers, duplicate SKUs, blank rows and ragged rows with a local report, then clean duplicates before upload.',
+    date: '2026-12-22',
+    toolHref: '/csv-validator',
+    toolLabel: 'CSV Validator tool',
+    sections: [
+      {
+        heading: 'The CSV errors that break Shopify imports',
+        paragraphs: [
+          'Shopify product imports fail most often on structural problems, not content: missing or renamed header columns, duplicated SKUs within one file, blank rows sneaking in from spreadsheet edits, and ragged rows where a stray comma splits one field into two columns.',
+          'Each one costs a failed upload cycle - and a partially imported catalogue if you only notice afterwards.',
+        ],
+      },
+      {
+        heading: 'Validate first, import second',
+        paragraphs: [
+          'Open the CSV Validator and load the file. It reports blank or duplicated headers, blank rows, stray whitespace, ragged rows with missing or extra cells, and duplicate records - all locally in your browser.',
+          'Fix what the report flags: use the CSV Cleaner to remove duplicate rows and blank lines, re-check the cleaned file with the validator, and only then import into Shopify.',
+        ],
+      },
+      {
+        heading: 'Pre-import checklist',
+        paragraphs: [
+          'Keep one untouched copy of the original export until the import is verified.',
+          'Import a handful of rows into a draft product first and confirm prices, SKUs and images look right.',
+          'Reconcile counts afterwards: rows in the CSV versus products created in Shopify.',
+        ],
+      },
+    ],
+  },
 ]
 
 export function getBlogPost(slug: string | undefined): BlogPost | undefined {

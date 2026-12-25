@@ -30,6 +30,11 @@ jobs:
           # folders (csv-cleaner/index.html): GitHub Pages serves them
           # at clean URLs with no trailing-slash redirect.
           PAGES_FLAT: '1'
+          # Optional public IDs baked in at build time (repo Settings >
+          # Secrets and variables > Actions > Variables). Empty = disabled.
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
+          VITE_ADSENSE_CLIENT: ${{ vars.VITE_ADSENSE_CLIENT }}
+          VITE_ADSENSE_SLOT_ARTICLE: ${{ vars.VITE_ADSENSE_SLOT_ARTICLE }}
       # NOTE: GitHub Pages must be enabled once manually (repo Settings >
       # Pages > Source: GitHub Actions). The default GITHUB_TOKEN cannot
       # create a Pages site by design, so no `enablement` input can do it.

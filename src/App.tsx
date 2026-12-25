@@ -25,6 +25,11 @@ const BlogPostPage = lazy(() =>
     default: module.BlogPostPage,
   })),
 )
+const PricingPage = lazy(() =>
+  import('./pages/PricingPage').then((module) => ({
+    default: module.PricingPage,
+  })),
+)
 const RemoveDuplicatesPage = lazy(() =>
   import('./pages/RemoveDuplicatesPage').then((module) => ({
     default: module.RemoveDuplicatesPage,
@@ -101,6 +106,7 @@ export default function App() {
             <Route path="contact" element={<ContactPage />} />
             <Route path="privacy" element={<PrivacyPage />} />
             <Route path="terms" element={<TermsPage />} />
+            <Route path="pricing" element={<PricingPage />} />
             <Route path="blog" element={<BlogPage />} />
             <Route path="blog/:slug" element={<BlogPostPage />} />
             <Route path="*" element={<NotFoundPage />} />

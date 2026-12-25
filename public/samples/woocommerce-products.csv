@@ -1,0 +1,5 @@
+ID,Type,SKU,Name,Published,Description,Short description,Sale price,Regular price,Stock,Weight (kg),Tags,Images
+101,simple,DSK-1,Standing Desk,1,"<p>A solid oak standing desk.</p>","Oak standing desk",399,499,12,18.5,"office,furniture","https://example.com/desk.jpg,https://example.com/desk-2.jpg"
+102,simple,CHR-1,Ergonomic Chair,1,"<p>Supportive daily chair.</p>","Daily office chair",249,329,6,11,"office,furniture",https://example.com/chair.jpg
+103,variable,CHR-2,Task Chair,1,"<p>Chair with selectable finishes.</p>","Configurable chair",149,199,4,9,office,https://example.com/task-chair.jpg
+104,simple,DSK-2,Folding Desk,0,"<p>Compact folding desk.</p>","Small-space desk",,129,3,7.5,office,

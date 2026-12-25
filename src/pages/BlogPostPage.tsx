@@ -1,4 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
+import { AdSlot } from '../components/ads/AdSlot'
 import { getBlogPost } from '../data/blogPosts'
 import { usePageMeta } from '../lib/usePageMeta'
 import { NotFoundPage } from './NotFoundPage'
@@ -57,6 +58,8 @@ export function BlogPostPage() {
           </section>
         ))}
       </div>
+
+      <AdSlot className="mt-10" />
 
       <div className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-5">
         <p className="font-semibold text-slate-900">Try it now</p>

@@ -1,8 +1,46 @@
+import { useEffect } from 'react'
 import { ChevronRight, LockKeyhole, ShieldCheck } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import type { ToolDefinition } from '../../data/tools'
 import { tools } from '../../data/tools'
+import { toolFaqs } from '../../data/toolFaqs'
+import { trackEvent } from '../../lib/analytics'
+
+const TOOL_SAMPLES: Record<
+  string,
+  Array<{ href: string; label: string }>
+> = {
+  'csv-cleaner': [
+    { href: '/samples/customers.csv', label: 'customers.csv - contains duplicate rows' },
+  ],
+  'excel-cleaner': [
+    { href: '/samples/orders.xlsx', label: 'orders.xlsx - two sheets, duplicates in Orders' },
+  ],
+  'excel-to-csv': [
+    { href: '/samples/orders.xlsx', label: 'orders.xlsx - convert the Orders or Lookup sheet' },
+  ],
+  'remove-duplicates': [
+    { href: '/samples/customers.csv', label: 'customers.csv - three repeated rows' },
+    { href: '/samples/orders.xlsx', label: 'orders.xlsx - duplicates in the Orders sheet' },
+  ],
+  'csv-validator': [
+    { href: '/samples/customers.csv', label: 'customers.csv - duplicates to spot in the report' },
+  ],
+  'csv-to-excel': [
+    { href: '/samples/customers.csv', label: 'customers.csv - preview, then download XLSX' },
+  ],
+  'compare-csv-files': [
+    { href: '/samples/orders-before.csv', label: 'orders-before.csv - the "before" file' },
+    { href: '/samples/orders-after.csv', label: 'orders-after.csv - the "after" file' },
+  ],
+  'woocommerce-to-shopify': [
+    {
+      href: '/samples/woocommerce-products.csv',
+      label: 'woocommerce-products.csv - simple and variable rows',
+    },
+  ],
+}
 import { Badge } from '../ui/Badge'
 import { ToolCard } from './ToolCard'
 
@@ -24,6 +62,12 @@ export function ToolPageShell({ tool, children, aside }: ToolPageShellProps) {
     .filter((item) => item.slug !== tool.slug)
     .slice(0, 3)
   const relatedTools = related.length > 0 ? related : fallbackRelated
+  const faqs = toolFaqs[tool.slug] ?? []
+  const samples = TOOL_SAMPLES[tool.slug] ?? []
+
+  useEffect(() => {
+    trackEvent('tool_open', { tool: tool.slug })
+  }, [tool.slug])
 
   return (
     <div className="bg-slate-50/50">
@@ -137,6 +181,68 @@ export function ToolPageShell({ tool, children, aside }: ToolPageShellProps) {
               </div>
             </div>
           </aside>
+        </div>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-2">
+          {samples.length > 0 ? (
+            <section
+              aria-labelledby="sample-data-heading"
+              className="rounded-2xl border border-slate-200 bg-white p-5"
+            >
+              <h2
+                id="sample-data-heading"
+                className="text-base font-semibold text-slate-900"
+              >
+                Try with sample data
+              </h2>
+              <p className="mt-1 text-sm leading-6 text-slate-600">
+                No file handy? Download a sample, then drop it into the tool
+                above to see the workflow.
+              </p>
+              <ul className="mt-3 space-y-2">
+                {samples.map((sample) => (
+                  <li key={sample.href}>
+                    <a
+                      href={sample.href}
+                      download
+                      className="text-sm font-medium text-blue-700 underline hover:text-blue-900"
+                    >
+                      {sample.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {faqs.length > 0 ? (
+            <section
+              aria-labelledby="tool-faq-heading"
+              className="rounded-2xl border border-slate-200 bg-white p-5"
+            >
+              <h2
+                id="tool-faq-heading"
+                className="text-base font-semibold text-slate-900"
+              >
+                {tool.name} FAQs
+              </h2>
+              <div className="mt-3 space-y-2">
+                {faqs.map((faq) => (
+                  <details
+                    key={faq.question}
+                    className="group rounded-xl border border-slate-200 px-4 py-3"
+                  >
+                    <summary className="cursor-pointer text-sm font-medium text-slate-800">
+                      {faq.question}
+                    </summary>
+                    <p className="mt-2 text-sm leading-6 text-slate-600">
+                      {faq.answer}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          ) : null}
         </div>
       </div>
     </div>

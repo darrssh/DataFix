@@ -2,12 +2,16 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { initAnalytics } from './lib/analytics.ts'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 )
+
+// GA4 (only when VITE_GA_MEASUREMENT_ID is configured at build time).
+initAnalytics()
 
 // Plausible.io analytics – keep it lightweight and privacy‑first.
 var e=document.createElement('script');

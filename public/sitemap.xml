@@ -79,6 +79,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://datafix.kannada.life/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://datafix.kannada.life/blog</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -98,6 +104,18 @@
   </url>
   <url>
     <loc>https://datafix.kannada.life/blog/woocommerce-shopify</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datafix.kannada.life/blog/excel-to-csv-guide</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://datafix.kannada.life/blog/validate-csv-before-shopify-import</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
