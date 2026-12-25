@@ -1,0 +1,18 @@
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.tsx'
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+)
+
+// Plausible.io analytics – keep it lightweight and privacy‑first.
+var e=document.createElement('script');
+e.type='text/javascript';
+e.async=!0;
+e.src='https://plausible.io/js/plausible.js';
+e.setAttribute('data-domain','datafix.kannada.life');
+document.head.appendChild(e);

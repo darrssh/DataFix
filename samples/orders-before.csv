@@ -1,0 +1,5 @@
+Order ID,Customer,Email,Total,Status
+ORD-1001,Ada Lovelace,ada@example.com,149.00,Paid
+ORD-1002,Grace Hopper,grace@example.com,89.50,Paid
+ORD-1003,Alan Turing,alan@example.com,220.00,Pending
+ORD-1004,Katherine Johnson,katherine@example.com,45.00,Paid

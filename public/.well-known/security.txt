@@ -1,0 +1,4 @@
+Contact: mailto:support@kannada.life
+Expires: 2027-12-24T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://datafix.kannada.life/.well-known/security.txt

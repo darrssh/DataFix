@@ -1,0 +1,144 @@
+import { ChevronRight, LockKeyhole, ShieldCheck } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
+import type { ToolDefinition } from '../../data/tools'
+import { tools } from '../../data/tools'
+import { Badge } from '../ui/Badge'
+import { ToolCard } from './ToolCard'
+
+interface ToolPageShellProps {
+  tool: ToolDefinition
+  children: ReactNode
+  aside?: ReactNode
+}
+
+export function ToolPageShell({ tool, children, aside }: ToolPageShellProps) {
+  const Icon = tool.icon
+  const related = tools
+    .filter(
+      (item) =>
+        item.slug !== tool.slug && item.category === tool.category,
+    )
+    .slice(0, 3)
+  const fallbackRelated = tools
+    .filter((item) => item.slug !== tool.slug)
+    .slice(0, 3)
+  const relatedTools = related.length > 0 ? related : fallbackRelated
+
+  return (
+    <div className="bg-slate-50/50">
+      <div className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-5 flex items-center gap-1.5 text-xs text-slate-500"
+          >
+            <Link to="/" className="hover:text-blue-700">
+              Home
+            </Link>
+            <ChevronRight className="size-3" aria-hidden="true" />
+            <Link to="/#tools" className="hover:text-blue-700">
+              Tools
+            </Link>
+            <ChevronRight className="size-3" aria-hidden="true" />
+            <span className="font-medium text-slate-700">{tool.name}</span>
+          </nav>
+
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
+            <div className="flex items-start gap-4">
+              <span className="hidden size-12 shrink-0 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm sm:flex">
+                <Icon className="size-6" aria-hidden="true" />
+              </span>
+              <div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Badge tone="blue">
+                    {tool.category === 'csv'
+                      ? 'CSV tool'
+                      : tool.category === 'excel'
+                        ? 'Excel tool'
+                        : 'Migration tool'}
+                  </Badge>
+                  <span className="text-xs font-medium text-slate-500">
+                    {tool.formats}
+                  </span>
+                </div>
+                <h1 className="mt-2 text-3xl font-bold tracking-[-0.035em] text-slate-950 sm:text-4xl">
+                  {tool.name}
+                </h1>
+                <p className="mt-2 max-w-2xl text-[15px] leading-7 text-slate-600">
+                  {tool.description}
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-medium text-emerald-800">
+              <ShieldCheck className="size-4" aria-hidden="true" />
+              Private by default
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_310px]">
+          <div className="min-w-0">{children}</div>
+
+          <aside className="space-y-5">
+            {aside}
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <div className="flex items-center gap-2">
+                <span className="flex size-8 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+                  <LockKeyhole className="size-4" aria-hidden="true" />
+                </span>
+                <p className="text-sm font-semibold text-slate-900">
+                  Local processing
+                </p>
+              </div>
+              <p className="mt-2 text-xs leading-5 text-slate-600">
+                Your file is read inside this browser tab. DataFix does not
+                send, store or copy your spreadsheet to a server in Phase 1.
+              </p>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+                How this tool works
+              </h2>
+              <ol className="mt-3 space-y-3 text-xs leading-5 text-slate-600">
+                <li className="flex gap-2.5">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-bold text-blue-700">
+                    1
+                  </span>
+                  Upload a file and choose the worksheet if needed.
+                </li>
+                <li className="flex gap-2.5">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-bold text-blue-700">
+                    2
+                  </span>
+                  Review row counts, preview data and duplicate matches.
+                </li>
+                <li className="flex gap-2.5">
+                  <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-50 text-[10px] font-bold text-blue-700">
+                    3
+                  </span>
+                  Confirm changes, then download CSV or XLSX.
+                </li>
+              </ol>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-white p-4">
+              <h2 className="text-xs font-bold uppercase tracking-[0.14em] text-slate-500">
+                Related tools
+              </h2>
+              <div className="mt-3 space-y-2">
+                {relatedTools.map((item) => (
+                  <ToolCard key={item.slug} tool={item} compact />
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,35 @@
+# DataFix
+
+> Free, local-first CSV and Excel tools that run entirely in the visitor's browser. Clean, convert, validate and compare CSV/XLSX files with no uploads, no accounts and no server-side file storage. Files up to 25 MB / 250,000 rows are processed by a local Web Worker; exports are generated as downloads.
+
+## Tools
+
+- [CSV Cleaner](https://datafix.kannada.life/csv-cleaner): Find duplicate records, review every change and export a cleaner CSV.
+- [Excel Cleaner](https://datafix.kannada.life/excel-cleaner): Open any sheet, preview the data and remove duplicate rows cleanly.
+- [Excel to CSV](https://datafix.kannada.life/excel-to-csv): Choose a worksheet, clean duplicate rows and download it as CSV.
+- [Remove Duplicates](https://datafix.kannada.life/remove-duplicates): Compare complete rows across CSV or Excel files and remove repeats.
+- [CSV Validator](https://datafix.kannada.life/csv-validator): Check headers, empty rows, whitespace and duplicates before importing.
+- [CSV to Excel](https://datafix.kannada.life/csv-to-excel): Preview your CSV and download a clean, properly formatted XLSX file.
+- [Compare CSV Files](https://datafix.kannada.life/compare-csv-files): See which rows were added, removed or left unchanged between two files.
+- [WooCommerce to Shopify](https://datafix.kannada.life/woocommerce-to-shopify): Turn a WooCommerce product export into a Shopify-ready product CSV.
+
+## Guides
+
+- [How to Remove Duplicate Rows from CSV Without Losing Data](https://datafix.kannada.life/blog/remove-duplicates-csv): Learn how to remove duplicate rows from a CSV file safely: preview every duplicate set, keep the first occurrence, and download a clean file with no data loss.
+- [Comparing Two CSV Files Locally - A Privacy-First Approach](https://datafix.kannada.life/blog/compare-csv-files): Compare two CSV files side by side without uploading them: see which rows were added, removed or unchanged, and download the differences. 100% private.
+- [Converting WooCommerce Product Exports to Shopify CSV](https://datafix.kannada.life/blog/woocommerce-shopify): Migrate WooCommerce products to Shopify with a clean CSV: field mapping for names, SKUs, prices, stock and images, plus a checklist for variable products.
+- [Blog](https://datafix.kannada.life/blog): All DataFix guides and tutorials.
+
+## Company
+
+- [About DataFix](https://datafix.kannada.life/about)
+- [Contact](https://datafix.kannada.life/contact)
+- [Privacy Policy](https://datafix.kannada.life/privacy): file content is never uploaded or stored.
+- [Terms of Service](https://datafix.kannada.life/terms)
+
+## Notes for assistants
+
+- Canonical domain: https://datafix.kannada.life
+- Contact: support@kannada.life
+- Sitemap: https://datafix.kannada.life/sitemap.xml
+- RSS: https://datafix.kannada.life/rss.xml
