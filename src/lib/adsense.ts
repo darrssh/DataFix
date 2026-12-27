@@ -140,6 +140,16 @@ export function ensureAdsenseScript(): Promise<void> {
       )
     }
     await ensureGoogleCmp()
+    // The static verification snippet in index.html <head> already loads
+    // adsbygoogle.js on every page. Adopt it instead of injecting a
+    // second copy (duplicate loads are refused/warned by AdSense).
+    if (
+      document.querySelector(
+        'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]',
+      )
+    ) {
+      return
+    }
     await injectScriptOnce(
       'datafix-adsense-script',
       `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(client)}`,
