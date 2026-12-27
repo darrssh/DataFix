@@ -11,7 +11,7 @@ the differentiator.
 - [x] All 8 tool pages prerendered with unique titles/meta/canonical/schema
 - [x] Downloadable sample-data links on every tool page (/samples/*)
 - [x] Per-tool FAQ sections on every tool page (details/summary)
-- [x] 6 tutorials published (see below) - no thin auto-generated content
+- [x] 7 tutorials published (see below) - no thin auto-generated content
 - [x] /pricing page with Free / Pro / Business tiers and email waitlist
       (Pro tracked via upgrade_click events; no payments yet)
 - [x] Analytics abstraction (src/lib/analytics.ts): events tool_open,
@@ -25,7 +25,7 @@ the differentiator.
       never beside upload/clean/download controls. Setup: docs/ADSENSE.md
 - [x] ads.txt placeholder, IndexNow script, sitemap/robots/llms.txt/RSS
 
-## Tutorials published (6)
+## Tutorials published (7)
 
 1. /blog/remove-duplicates-csv - remove duplicate rows from CSV
 2. /blog/compare-csv-files - compare two CSV files privately
@@ -33,6 +33,7 @@ the differentiator.
 4. /blog/excel-to-csv-guide - Excel to CSV without losing data
 5. /blog/validate-csv-before-shopify-import - validate CSV for Shopify
 6. /blog/fix-csv-import-errors - headers, blank rows, ragged rows, duplicates
+7. /blog/remove-duplicates-excel - remove duplicates in Excel without formulas
 
 ## Your account tasks (cannot be done in code)
 

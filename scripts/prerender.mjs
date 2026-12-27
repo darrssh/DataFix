@@ -252,6 +252,20 @@ const ROUTES = [
     ],
     priority: '0.7', changefreq: 'monthly',
   },
+  {
+    path: '/blog/remove-duplicates-excel', name: 'Remove Duplicate Rows in Excel Without Formulas',
+    kind: 'article', type: 'article', date: '2026-12-27',
+    title: `Remove Duplicate Rows in Excel Without Formulas ${middot} DataFix`,
+    description: 'Remove duplicate rows in Excel without formulas: choose the correct worksheet, review exact-match duplicate sets before deleting anything, keep the first occurrence, and download a cleaned XLSX or CSV locally in your browser.',
+    h1: 'Remove Duplicate Rows in Excel Without Formulas',
+    toolHref: '/excel-cleaner', toolLabel: 'Excel Cleaner tool',
+    sections: [
+      ['Why formula-free duplicate removal is hard in Excel', ['The usual formula approaches have real limits. The UNIQUE dynamic-array function only exists in newer Excel versions and Microsoft 365, and it spills results into a new range rather than cleaning your table in place. Helper-column COUNTIF tricks work, but they clutter the sheet, break when rows are sorted, and still leave you to filter and delete by hand.', 'Excel\u2019s built-in Remove Duplicates command (Data tab) is faster, but it acts immediately on the selected range: there is no per-set preview of which rows will vanish, no undo discipline, and it is easy to run it on the wrong sheet of a multi-sheet workbook. For customer, order or product data, that blind spot is exactly where mistakes happen.']],
+      ['Step-by-step: clean one worksheet, review first', ['Open the Excel Cleaner and drop in your .xlsx file. If the workbook has several sheets, choose the worksheet you actually mean in the sheet selector \u2014 this is the step most often skipped when a workbook contains a Lookup or hidden helper sheet next to the real data.', 'Preview the rows and counts first. DataFix flags exact duplicate rows \u2014 every column matching, including spacing and capitalisation \u2014 and shows each duplicate set with its row numbers so you can compare values side by side before anything is removed.', 'Confirm the removal only when the preview is right. The first occurrence of each set is kept, the parsed original stays available to restore during the session, and you download the result as a cleaned XLSX or CSV. Parsing runs in a local Web Worker, so the workbook never leaves your browser.']],
+      ['Exact matches, formulas and other gotchas', ['Remember the exact-match rule: rows that differ by a trailing space, different capitalisation or one different cell are not duplicates and will be kept. If you expected more matches, use the Quick clean trim-whitespace action first, then re-check the duplicate sets.', 'DataFix exports displayed cell values, not live formulas: formula recalculation, macros, comments and workbook styling are not carried into the export. If your sheet depends on formulas, verify the exported values (or paste-values in Excel first) before relying on the file downstream.', 'Keep an untouched copy of the original workbook until the cleaned file has been imported or checked in its destination system, and reconcile row counts afterwards \u2014 rows in the sheet before cleaning, duplicate rows removed, and rows in the export should add up.']],
+    ],
+    priority: '0.7', changefreq: 'monthly',
+  },
 ]
 
 const esc = (s) =>

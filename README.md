@@ -172,7 +172,7 @@ A row is a duplicate only when every column matches exactly, including whitespac
 | `/terms` | Terms of Service |
 | `/pricing` | Pricing (free tools + Pro/Business waitlist) |
 | `/blog` | Blog index |
-| `/blog/:slug` | Blog guides (6 tutorials) |
+| `/blog/:slug` | Blog guides (7 tutorials) |
 
 Production domain: `https://datafix.kannada.life`. `npm run build` ends with a prerender step (`scripts/prerender.mjs`) that writes a real HTML file with its own title, meta description, canonical, Open Graph tags and structured data for every route (plus `sitemap.xml`, `robots.txt`, `llms.txt` and `rss.xml`), so search engines and AI crawlers that do not run JavaScript can read every page. Hosts must serve those files for their pretty URLs and fall back to `index.html` for unknown routes - `public/_redirects` (explicit per-route rules plus a catch-all) covers Cloudflare Pages and Netlify. GitHub Pages is also supported via `.github/workflows/deploy.yml`, which builds with `PAGES_FLAT=1` (flat per-route `.html` files plus a `404.html` fallback) and publishes `public/CNAME` (`datafix.kannada.life`); a custom domain is required there, since project-site subpaths would break root-relative asset paths. See `docs/SEO.md` for the full deployment, search-engine submission and directory-listing playbook.
 

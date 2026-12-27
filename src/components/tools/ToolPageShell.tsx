@@ -12,8 +12,8 @@ const TOOL_GUIDES: Record<string, { href: string; label: string }> = {
     label: 'Guide: remove duplicate rows from CSV without losing data',
   },
   'excel-cleaner': {
-    href: '/blog/remove-duplicates-csv',
-    label: 'Guide: remove duplicate rows from CSV without losing data',
+    href: '/blog/remove-duplicates-excel',
+    label: 'Guide: remove duplicate rows in Excel without formulas',
   },
   'excel-to-csv': {
     href: '/blog/excel-to-csv-guide',
